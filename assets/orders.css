@@ -1,0 +1,14 @@
+/* OrderTrust: trust badges and the customer box on the orders and users screens. */
+.ordertrust-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.6}
+.ordertrust-new{background:#e5e5e5;color:#454545}
+.ordertrust-trusted{background:#c6e1c6;color:#2c4700}
+.ordertrust-risky{background:#f8dda7;color:#573b00}
+.ordertrust-blocked{background:#eba3a3;color:#761919}
+.ordertrust-counts{color:#757575}
+.ordertrust-quick{font-size:12px}
+.ordertrust-history{margin:0 0 8px}
+.ordertrust-reasons{margin:0 0 10px;padding:8px 10px;border-inline-start:3px solid #dba617;background:#fcf9e8}
+.ordertrust-reasons li{margin:0 0 4px}
+.ordertrust-reasons li:last-child{margin-bottom:0}
+.column-ordertrust{width:150px}
+mark.order-status.status-ot-refused{background:#eba3a3;color:#761919}

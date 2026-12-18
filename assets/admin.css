@@ -1,0 +1,829 @@
+/* OrderTrust admin screen. Logical properties keep it right in RTL languages. */
+
+.ot-wrap {
+	--ot-teal: #103f3b;
+	--ot-teal-2: #19534d;
+	--ot-teal-soft: #e7f0ee;
+	--ot-amber: #e7a33e;
+	--ot-amber-soft: #fbf1df;
+	--ot-cream: #f7f4ea;
+	--ot-ink: #1d2b29;
+	--ot-muted: #5f6f6c;
+	--ot-line: #e3e8e6;
+	--ot-red: #b3261e;
+	--ot-red-soft: #fbe9e7;
+	--ot-radius: 14px;
+	--ot-shadow: 0 1px 2px rgba(16, 63, 59, 0.06), 0 4px 16px rgba(16, 63, 59, 0.06);
+
+	max-width: 1180px;
+	margin-block-start: 20px;
+	margin-inline-end: 20px;
+	color: var(--ot-ink);
+	font-size: 14px;
+}
+
+.ot-wrap *,
+.ot-wrap *::before,
+.ot-wrap *::after {
+	box-sizing: border-box;
+}
+
+.ot-icon {
+	width: 18px;
+	height: 18px;
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Header */
+
+.ot-header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 26px;
+	border-radius: var(--ot-radius);
+	background:
+		radial-gradient(120% 140% at 100% 0%, rgba(231, 163, 62, 0.18) 0%, rgba(231, 163, 62, 0) 45%),
+		linear-gradient(135deg, var(--ot-teal) 0%, var(--ot-teal-2) 100%);
+	color: #fff;
+	box-shadow: var(--ot-shadow);
+	overflow: hidden;
+}
+
+.ot-brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.ot-brand__mark {
+	display: block;
+	width: 44px;
+	height: 44px;
+	padding: 4px;
+	border-radius: 12px;
+	background: var(--ot-cream);
+}
+
+.ot-brand__name {
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+}
+
+.ot-brand__name span {
+	color: var(--ot-amber);
+}
+
+.ot-brand__tagline {
+	margin-block-start: 3px;
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 13px;
+}
+
+.ot-header__meta {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ot-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px 6px 10px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.ot-status .ot-icon {
+	width: 14px;
+	height: 14px;
+	stroke: none;
+	fill: #5fd39a;
+}
+
+.ot-status.is-off .ot-icon {
+	fill: #f0a39d;
+}
+
+.ot-version {
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 12px;
+}
+
+.ot-wrap .wp-header-end {
+	visibility: hidden;
+	margin: 0;
+}
+
+/* Tabs */
+
+.ot-tabs {
+	display: flex;
+	gap: 4px;
+	margin-block: 18px 16px;
+	padding: 4px;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: var(--ot-shadow);
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.ot-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 16px;
+	border-radius: 9px;
+	color: var(--ot-muted);
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ot-tab:hover,
+.ot-tab:focus {
+	color: var(--ot-teal);
+	background: var(--ot-teal-soft);
+}
+
+.ot-tab:focus-visible {
+	outline: 2px solid var(--ot-amber);
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+.ot-tab.is-active {
+	background: var(--ot-teal);
+	color: #fff;
+}
+
+.ot-panel[hidden] {
+	display: none;
+}
+
+/* Cards */
+
+.ot-card {
+	margin-block-end: 16px;
+	padding: 20px 22px;
+	border: 1px solid var(--ot-line);
+	border-radius: var(--ot-radius);
+	background: #fff;
+	box-shadow: var(--ot-shadow);
+}
+
+.ot-card__title,
+.ot-wrap h2.ot-card__title {
+	display: block;
+	margin: 0 0 6px;
+	padding: 0;
+	color: var(--ot-ink);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.ot-lead {
+	margin: 0 0 14px;
+	color: var(--ot-muted);
+	font-size: 14px;
+}
+
+/* Progress note (reading earlier orders) */
+.ot-note {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border-radius: var(--ot-radius);
+	background: var(--ot-amber-soft);
+	border-inline-start: 4px solid var(--ot-amber);
+	color: var(--ot-ink);
+	font-size: 13px;
+}
+
+/* Stat cards */
+
+.ot-stats {
+	display: grid;
+	grid-template-columns: 1.4fr repeat(3, 1fr);
+	gap: 16px;
+	margin-block-end: 16px;
+}
+
+.ot-stat {
+	display: flex;
+	flex-direction: column;
+	min-height: 150px;
+	padding: 18px 20px;
+	border: 1px solid var(--ot-line);
+	border-radius: var(--ot-radius);
+	background: #fff;
+	box-shadow: var(--ot-shadow);
+}
+
+.ot-stat__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--ot-muted);
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.ot-stat__head .ot-icon {
+	width: 30px;
+	height: 30px;
+	padding: 6px;
+	border-radius: 9px;
+	background: var(--ot-teal-soft);
+	color: var(--ot-teal);
+}
+
+.ot-stat__value {
+	margin-block-start: 12px;
+	color: var(--ot-teal);
+	font-size: 32px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.ot-stat__value .woocommerce-Price-amount {
+	color: inherit;
+}
+
+.ot-stat__value--muted {
+	color: #b8c2bf;
+}
+
+.ot-stat__sub {
+	margin-block-start: 4px;
+	color: var(--ot-muted);
+	font-size: 12.5px;
+}
+
+.ot-stat__sub a {
+	color: var(--ot-teal);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ot-stat__sub a:hover {
+	text-decoration: underline;
+}
+
+.ot-stat--hero {
+	border: 0;
+	background: linear-gradient(160deg, var(--ot-teal) 0%, var(--ot-teal-2) 100%);
+	color: #fff;
+}
+
+.ot-stat--hero .ot-stat__head,
+.ot-stat--hero .ot-stat__sub {
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.ot-stat--hero .ot-stat__head .ot-icon {
+	background: rgba(255, 255, 255, 0.12);
+	color: var(--ot-amber);
+}
+
+.ot-stat--hero .ot-stat__value {
+	color: #fff;
+	font-size: 40px;
+}
+
+.ot-spark {
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+	height: 38px;
+	margin-block-start: auto;
+	padding-block-start: 12px;
+}
+
+.ot-spark span {
+	flex: 1;
+	min-width: 4px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.ot-spark span.has {
+	background: var(--ot-amber);
+}
+
+/* Two columns under the stats */
+
+.ot-grid {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr;
+	gap: 16px;
+	align-items: start;
+}
+
+.ot-grid .ot-card {
+	margin: 0;
+}
+
+.ot-table {
+	width: 100%;
+	margin-block-start: 8px;
+	border-collapse: collapse;
+}
+
+.ot-table th {
+	padding: 8px 10px;
+	border-block-end: 1px solid var(--ot-line);
+	color: var(--ot-muted);
+	font-size: 12px;
+	font-weight: 600;
+	text-align: start;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.ot-table td {
+	padding: 11px 10px;
+	border-block-end: 1px solid #f0f3f2;
+	font-variant-numeric: tabular-nums;
+}
+
+.ot-table td[dir="ltr"] {
+	text-align: start;
+}
+
+.ot-table tr:last-child td {
+	border-block-end: 0;
+}
+
+.ot-pill {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--ot-teal-soft);
+	color: var(--ot-teal);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ot-pill--blocked {
+	background: var(--ot-red-soft);
+	color: var(--ot-red);
+}
+
+.ot-pill--cod {
+	background: var(--ot-amber-soft);
+	color: #7a4b05;
+}
+
+.ot-empty {
+	padding: 28px 10px 18px;
+	color: var(--ot-muted);
+	text-align: center;
+}
+
+.ot-empty img {
+	opacity: 0.9;
+}
+
+.ot-empty p {
+	margin: 4px 0 0;
+}
+
+.ot-empty .ot-empty__title {
+	margin-block-start: 10px;
+	color: var(--ot-ink);
+	font-weight: 700;
+	font-size: 15px;
+}
+
+.ot-checklist {
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ot-checklist li {
+	display: flex;
+	gap: 12px;
+	margin: 0;
+	padding: 10px 0;
+	border-block-end: 1px solid #f0f3f2;
+}
+
+.ot-checklist li:last-child {
+	border-block-end: 0;
+}
+
+.ot-checklist strong {
+	display: block;
+	font-weight: 600;
+}
+
+.ot-checklist__desc {
+	display: block;
+	margin-block-start: 2px;
+	color: var(--ot-muted);
+	font-size: 12.5px;
+}
+
+.ot-checklist__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin-block-start: 1px;
+	border: 2px solid #cfd8d5;
+	border-radius: 50%;
+	color: transparent;
+}
+
+.ot-checklist__mark .ot-icon {
+	width: 14px;
+	height: 14px;
+	stroke-width: 3;
+}
+
+.ot-checklist li.is-done .ot-checklist__mark {
+	border-color: var(--ot-teal);
+	background: var(--ot-teal);
+	color: #fff;
+}
+
+.ot-checklist li.is-done strong {
+	color: var(--ot-muted);
+}
+
+/* Rows with switches */
+
+.ot-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+	padding-block: 16px;
+	border-block-start: 1px solid #f0f3f2;
+}
+
+.ot-card__title + .ot-row {
+	border-block-start: 0;
+	padding-block-start: 8px;
+}
+
+.ot-row:last-child {
+	padding-block-end: 2px;
+}
+
+.ot-row__title {
+	display: block;
+	color: var(--ot-ink);
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.ot-row__desc {
+	margin: 3px 0 0;
+	color: var(--ot-muted);
+	font-size: 13px;
+}
+
+.ot-row__extra {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 18px;
+	margin-block-start: 12px;
+}
+
+.ot-inline {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--ot-muted);
+	font-size: 13px;
+}
+
+.ot-wrap .ot-number {
+	width: 84px;
+	min-height: 36px;
+	padding: 4px 10px;
+	border: 1px solid #cfd8d5;
+	border-radius: 9px;
+	color: var(--ot-ink);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.ot-wrap .ot-number:focus,
+.ot-wrap .ot-text:focus,
+.ot-wrap .ot-list textarea:focus {
+	border-color: var(--ot-teal);
+	box-shadow: 0 0 0 3px rgba(16, 63, 59, 0.15);
+	outline: none;
+}
+
+/* Switch */
+
+.ot-switch {
+	position: relative;
+	flex: none;
+	width: 46px;
+	height: 26px;
+	margin-block-start: 2px;
+}
+
+.ot-switch input[type="checkbox"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+	z-index: 1;
+}
+
+.ot-switch__track {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: #cfd8d5;
+	transition: background-color 0.18s ease;
+}
+
+.ot-switch__track::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 3px;
+	inset-inline-start: 3px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	transition: transform 0.18s ease;
+}
+
+.ot-switch input:checked + .ot-switch__track {
+	background: var(--ot-teal);
+}
+
+.ot-switch input:checked + .ot-switch__track::after {
+	transform: translateX(20px);
+}
+
+[dir="rtl"] .ot-switch input:checked + .ot-switch__track::after {
+	transform: translateX(-20px);
+}
+
+.ot-switch input:focus-visible + .ot-switch__track {
+	box-shadow: 0 0 0 3px rgba(231, 163, 62, 0.5);
+}
+
+/* Blocklist */
+
+.ot-lists {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+}
+
+.ot-lists .ot-card {
+	margin: 0;
+}
+
+.ot-list__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-block-end: 10px;
+}
+
+.ot-list__head .ot-card__title {
+	margin: 0;
+}
+
+.ot-count {
+	min-width: 28px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--ot-teal-soft);
+	color: var(--ot-teal);
+	font-weight: 700;
+	font-size: 12px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.ot-wrap .ot-list textarea {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #cfd8d5;
+	border-radius: 10px;
+	background: #fbfcfc;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.7;
+	resize: vertical;
+}
+
+.ot-help {
+	margin: 8px 0 0;
+	color: var(--ot-muted);
+	font-size: 12.5px;
+}
+
+/* Messages */
+
+.ot-wrap .ot-text {
+	width: 100%;
+	min-height: 40px;
+	margin-block-start: 10px;
+	padding: 6px 12px;
+	border: 1px solid #cfd8d5;
+	border-radius: 10px;
+	font-size: 14px;
+}
+
+.ot-preview {
+	margin-block-start: 14px;
+	padding: 14px;
+	border-radius: 12px;
+	background: var(--ot-cream);
+}
+
+.ot-preview__label {
+	display: block;
+	margin-block-end: 8px;
+	color: var(--ot-muted);
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.ot-preview__notice {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid #f1c6c2;
+	border-inline-start: 4px solid #cc1818;
+	border-radius: 8px;
+	background: #fff;
+	color: #2c2c2c;
+}
+
+.ot-preview__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #cc1818;
+	color: #fff;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+/* Save bar */
+
+.ot-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 16px;
+	margin-block-start: 8px;
+	padding: 14px 18px;
+	border: 1px solid var(--ot-line);
+	border-radius: var(--ot-radius) var(--ot-radius) 0 0;
+	background: rgba(255, 255, 255, 0.94);
+	backdrop-filter: blur(6px);
+	box-shadow: 0 -4px 16px rgba(16, 63, 59, 0.06);
+}
+
+.ot-savebar[hidden] {
+	display: none;
+}
+
+.ot-savebar__hint {
+	color: var(--ot-muted);
+	font-size: 13px;
+}
+
+.ot-wrap .button.ot-button {
+	min-height: 40px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--ot-teal);
+	color: #fff;
+	font-weight: 600;
+	font-size: 14px;
+	box-shadow: none;
+}
+
+.ot-wrap .button.ot-button:hover,
+.ot-wrap .button.ot-button:focus {
+	background: var(--ot-teal-2);
+	color: #fff;
+}
+
+.ot-wrap .button.ot-button:focus-visible {
+	box-shadow: 0 0 0 3px rgba(231, 163, 62, 0.55);
+}
+
+.ot-savebar.is-dirty .ot-savebar__hint {
+	color: #7a4b05;
+	font-weight: 600;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1100px) {
+	.ot-stats {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.ot-grid,
+	.ot-lists {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 600px) {
+	.ot-wrap {
+		margin-inline-end: 10px;
+	}
+
+	.ot-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.ot-stats {
+		grid-template-columns: 1fr;
+	}
+
+	.ot-row {
+		gap: 14px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ot-tab,
+	.ot-switch__track,
+	.ot-switch__track::after {
+		transition: none;
+	}
+}
+
+.ot-wrap .ot-list textarea::placeholder,
+.ot-wrap .ot-text::placeholder {
+	color: #a9b5b2;
+	font-style: italic;
+}
+
+.ot-wrap .ot-tab:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+.ot-wrap .ot-tab:focus-visible {
+	outline: 2px solid var(--ot-amber);
+	outline-offset: 1px;
+}
+
+/* WordPress gives RTL headings Arial; keep the admin font. */
+.ot-wrap h1,
+.ot-wrap h2,
+.ot-wrap .ot-card__title {
+	font-family: inherit;
+}
+
+.ot-wrap h2.ot-card__title {
+	font-size: 16px;
+}
